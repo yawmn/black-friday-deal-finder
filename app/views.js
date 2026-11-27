@@ -93,7 +93,7 @@ export function header(active) {
 export function footer() {
   return `<footer class="site-footer">
     <div class="wrap">
-      <p><strong>Black Friday Price Desk.</strong> 28 deals from 6 stores, price-checked 28 Nov 2026. Prices change — re-check at the store before buying. This site takes no affiliate commission and links to stores only.</p>
+      <p><strong>Black Friday Price Desk.</strong> 50 deals from 6 stores, price-checked 28 Nov 2026. Prices change — re-check at the store before buying. This site takes no affiliate commission and links to stores only.</p>
       <p>Built for the make.fun bounty <a href="https://make.fun/bounty/black-friday-deal-finder-01" target="_blank" rel="noopener">black-friday-deal-finder-01</a>. All prices in US dollars.</p>
     </div>
   </footer>`;
@@ -105,7 +105,7 @@ export function heroStats() {
     <div class="wrap">
       <p class="hero-kicker">Black Friday 2026 &middot; checked 28 November 2026</p>
       <h1>Every discount, checked against the real price.</h1>
-      <p class="hero-dek">28 deals from 6 stores. Each one read at the store or in a deals source that names the store — and judged against its usual price, not the store's padded "was".</p>
+      <p class="hero-dek">50 deals from 6 stores. Each one read at the store or in a deals source that names the store — and judged against its usual price, not the store's padded "was".</p>
       <dl class="stats">
         <div class="stat"><dt>Deals checked</dt><dd>${t.deals}</dd></div>
         <div class="stat"><dt>Stores</dt><dd>${t.stores}</dd></div>
@@ -113,7 +113,7 @@ export function heroStats() {
         <div class="stat"><dt>Total savings</dt><dd>${MONEY.format(t.totalSaving)}</dd></div>
         <div class="stat"><dt>Average discount</dt><dd>${t.avgDiscount}%</dd></div>
       </dl>
-      <p class="stats-scope">Totals count one of each of the 28 deals, using the lowest price where a deal is sold at several stores. ${t.listings} store listings in all.</p>
+      <p class="stats-scope">Totals count one of each of the 50 deals, using the lowest price where a deal is sold at several stores. ${t.listings} store listings in all.</p>
     </div>
   </section>`;
 }
@@ -244,18 +244,18 @@ export function methodView() {
     <section class="method-block">
       <h2>How a price was checked</h2>
       <ol>
-        <li>Every price was read from the real store's product page or from a deals source that names the store — on 27 or 28 Nov 2026, the Black Friday weekend. No price here is a guess.</li>
+        <li>Every price was read from the real store's product page or from a deals source that names the store — between 20 and 28 Nov 2026, the Black Friday weekend. No price here is a guess.</li>
         <li>Where the store page could be read directly, the card links to that page. Where it could not, the card links to the store's own search for that exact product, and the source is named on the deal's detail page.</li>
-        <li>The "usual" price is the price the product normally sells for — not the store's padded "was". Where the usual price is the retailer's own comparison value (the TCL TV's $1,999.99 and the Dyson's $599.99 regular price), the card says so.</li>
-        <li>Three smart-home prices come from a source that checked the store page on 24 Nov; the Nest Thermostat price was re-confirmed on Google Store's page on 28 Nov. Prices move hourly over Black Friday — re-check at the store before buying.</li>
+        <li>The "usual" price is the price the product normally sells for — not the store's padded "was". Where the usual price is the retailer's own comparison or reference value (the TCL TV's $1,999.99, the Dyson V9's $599.99 regular price, the Acer Aspire 16 AI's $799.99 Amazon reference price, and the Echo Dot Max's $119.99 Amazon list against its $99.99 launch price), the card says so.</li>
+        <li>Three smart-home prices come from a source that checked the store page on 24 Nov; the Nest Thermostat price was re-confirmed on Google Store's page on 28 Nov. A few other prices come from sources that checked the store on 20–26 Nov (Bose QuietComfort 1st gen, KitchenAid Artisan, Vitamix 5200, Acer Aspire 16 AI, Sony WH-1000XM6, Echo Dot Max); each was re-confirmed by a second source at build on 28 Nov. Prices move hourly over Black Friday — re-check at the store before buying.</li>
       </ol>
     </section>
     <section class="method-block">
       <h2>What the verdicts mean</h2>
       <dl class="verdict-list">
         <dt>${verdictPill('NEW_LOW')} New low</dt><dd>A source states this is the lowest price ever tracked for the product. Three deals qualify.</dd>
-        <dt>${verdictPill('STRONG')} Strong</dt><dd>40% or more off, verified at the store. Eighteen deals qualify.</dd>
-        <dt>${verdictPill('ROUTINE')} Routine</dt><dd>20–39% off — a real discount, but an ordinary Black Friday one. Four deals.</dd>
+        <dt>${verdictPill('STRONG')} Strong</dt><dd>40% or more off, verified at the store. Thirty-three deals qualify.</dd>
+        <dt>${verdictPill('ROUTINE')} Routine</dt><dd>20–39% off — a real discount, but an ordinary Black Friday one. Eleven deals.</dd>
         <dt>${verdictPill('SMALL')} Small discount</dt><dd>Under 20% off — a real deal, just a small one. Three deals.</dd>
       </dl>
       <p>No deal in this list was found to be inflated — a price higher than its usual price. If one had been, it would be listed as inflated, not hidden.</p>
