@@ -81,7 +81,8 @@ export function header(active) {
   ];
   const nav = links.map(([href, label, key]) =>
     `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  return `<header class="masthead">
+  return `<a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="brand" href="#/">Black Friday <span>Price Desk</span></a>
       <nav class="site-nav" aria-label="Main">${nav}</nav>
@@ -120,10 +121,10 @@ export function heroStats() {
 export function filterBar() {
   const catOpts = CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   const storeOpts = STORES.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-  return `<form class="filters" id="filters" aria-label="Filter deals">
+  return `<search><form class="filters" id="filters" aria-label="Filter deals">
     <div class="field field-search">
       <label for="q">Search</label>
-      <input id="q" name="q" type="search" placeholder="Product, store or category" autocomplete="off">
+      <input id="q" name="q" type="search" placeholder="Product, store or category" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
     </div>
     <div class="field">
       <label for="category">Category</label>
@@ -152,11 +153,11 @@ export function filterBar() {
       </select>
     </div>
     <button class="button button-secondary" type="button" id="clearFilters">Clear filters</button>
-  </form>`;
+  </form></search>`;
 }
 
 export function dealsView() {
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     ${heroStats()}
     <h2 class="section-title">All deals</h2>
     ${filterBar()}
@@ -177,7 +178,7 @@ export function bestView() {
       : `Why it wins: ${percentOff(d)}% off, ${MONEY.format(saving(d))} saved, verified at ${esc(primaryStore(d))}.`;
     return dealCard(d).replace('</article>', `<p class="card-why">${why}</p></article>`);
   }).join('');
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     <section class="page-intro">
       <h1>Best today</h1>
       <p>The ${ranked.length} deals worth buying first: ${t.verdictCounts.NEW_LOW} new lows and ${t.verdictCounts.STRONG} strong prices, ranked by verdict, then by discount. Every price checked 28 Nov 2026.</p>
@@ -204,7 +205,7 @@ export function compareView() {
   }).join('');
   const storeRows = storeTable().map((r) =>
     `<tr><td>${esc(r.store)}</td><td>${r.listings}</td><td>${r.unique}</td><td>${r.avg}%</td><td>${r.newLows}</td></tr>`).join('');
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     <section class="page-intro">
       <h1>Compare</h1>
       <p>Two deals are sold at more than one store — and both cost the same everywhere. The chart below shows the average discount by category, and the table shows how each store stacks up.</p>
@@ -232,7 +233,7 @@ export function compareView() {
 }
 
 export function methodView() {
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     <section class="page-intro">
       <h1>Method</h1>
       <p>How each price was checked, what the verdicts mean, and what this list does not do.</p>
@@ -296,7 +297,7 @@ export function dealView(d) {
   const relatedHtml = related.length
     ? `<section class="related"><h2>More in ${esc(d.category)}</h2><div class="deal-grid">${related.map(dealCard).join('')}</div></section>`
     : '';
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     <p class="breadcrumb"><a href="#/">&larr; All deals</a> &middot; ${esc(d.category)}</p>
     <article class="deal-detail">
       ${verdictPill(d.verdict)}
@@ -320,7 +321,7 @@ export function dealView(d) {
 }
 
 export function notFoundView() {
-  return `<main class="wrap">
+  return `<main class="wrap" id="main-content" tabindex="-1">
     <section class="page-intro">
       <h1>Page not found</h1>
       <p>This deal or page doesn't exist. <a href="#/">Back to all deals</a>.</p>
