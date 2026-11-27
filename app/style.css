@@ -56,12 +56,35 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 /* Hero */
-.hero { background: var(--masthead); color: #faf6ef; padding: 28px 0 32px; }
+.hero { background: var(--masthead); color: #faf6ef; padding: 16px 0 20px; }
 .hero .wrap { max-width: 1200px; }
 .hero-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: #e8b4b8; margin-bottom: 10px; }
-.hero h1 { font-size: 2.4rem; max-width: 18em; }
+.hero h1 { font-size: 2.2rem; max-width: 18em; }
 .hero-dek { font-size: 1.1rem; max-width: 42em; color: #e6e0d4; }
-.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 24px 0 8px; }
+/* Two-column hero on desktop: copy left, featured deal right. Below
+   1024px it stacks: the featured card sits under the headline. */
+@media (min-width: 1024px) {
+  .hero-top { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px 32px; align-items: start; }
+}
+.hero-feature { margin-top: 16px; }
+@media (min-width: 1024px) { .hero-feature { margin-top: 2px; } }
+.hero-feature-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; color: #e8b4b8; margin-bottom: 8px; }
+/* Featured card: the deal-card structure, restyled for the black hero.
+   Light-on-dark overrides keep every line at 4.5:1 or better: the red
+   accent fails on near-black, so the discount and Details link use
+   light pink instead. */
+.deal-card.hero-feature-card { background: #1d1d1d; border-color: #333; }
+.hero-feature-card .card-body { padding: 12px 14px; }
+.hero-feature-card .card-title a { color: #faf6ef; }
+.hero-feature-card .card-title a:hover { color: #fff; }
+.hero-feature-card .card-store-line { color: #c9c2b4; }
+.hero-feature-card .card-price .price-now { color: #faf6ef; }
+.hero-feature-card .price-was { color: #a89f8d; }
+.hero-feature-card .price-off { color: #f0a8ae; }
+.hero-feature-card .card-save { color: #faf6ef; }
+.hero-feature-card .card-reason { color: #e6e0d4; }
+.hero-feature-card .link { color: #e8b4b8; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 16px 0 8px; }
 .stat { background: #1d1d1d; border: 1px solid #333; border-radius: 6px; padding: 12px 14px; }
 .stat dt { font-size: 0.85rem; color: #c9c2b4; margin-bottom: 2px; }
 .stat dd { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; font-weight: 700; }

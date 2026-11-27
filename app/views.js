@@ -93,7 +93,7 @@ export function header(active) {
 export function footer() {
   return `<footer class="site-footer">
     <div class="wrap">
-      <p><strong>Black Friday Price Desk.</strong> 50 deals from 6 stores, price-checked 28 Nov 2026. Prices change — re-check at the store before buying. This site takes no affiliate commission and links to stores only.</p>
+      <p><strong>Black Friday Price Desk.</strong> 63 deals from 6 stores, price-checked 28 Nov 2026. Prices change — re-check at the store before buying. This site takes no affiliate commission and links to stores only.</p>
       <p>Built for the make.fun bounty <a href="https://make.fun/bounty/black-friday-deal-finder-01" target="_blank" rel="noopener">black-friday-deal-finder-01</a>. All prices in US dollars.</p>
     </div>
   </footer>`;
@@ -101,11 +101,34 @@ export function footer() {
 
 export function heroStats() {
   const t = totals();
+  // Featured deal: the NEW LOW every roundup leads with. Compact card
+  // reusing the deal-card markup/classes (pill, title, price, save,
+  // reason, actions) — no tile and no checked line, because the hero
+  // itself already says the list was checked 28 Nov 2026.
+  const featured = deals.find((d) => d.id === 'airpods-pro-3');
+  const feature = featured ? `<aside class="hero-feature" aria-label="Featured deal">
+      <p class="hero-feature-kicker">Featured deal</p>
+      <article class="deal-card hero-feature-card">
+        <div class="card-body">
+          ${verdictPill(featured.verdict)}
+          <h3 class="card-title"><a href="#/deal/${esc(featured.id)}">${esc(featured.title)}</a></h3>
+          <p class="card-price"><span class="price-now">${MONEY.format(featured.price)}</span> <span class="price-was">${MONEY.format(featured.was)}</span> <span class="price-off">${percentOff(featured)}% off</span></p>
+          <p class="card-save">You save ${MONEY.format(saving(featured))}</p>
+          <p class="card-reason">${esc(featured.verdict_reason)}</p>
+          <p class="card-actions"><a class="button" href="${esc(storeUrl(featured))}" target="_blank" rel="noopener">See it at ${esc(primaryStore(featured))}</a> <a class="link" href="#/deal/${esc(featured.id)}">Details</a></p>
+        </div>
+      </article>
+    </aside>` : '';
   return `<section class="hero" aria-label="Summary">
     <div class="wrap">
-      <p class="hero-kicker">Black Friday 2026 &middot; checked 28 November 2026</p>
-      <h1>Every discount, checked against the real price.</h1>
-      <p class="hero-dek">50 deals from 6 stores. Each one read at the store or in a deals source that names the store — and judged against its usual price, not the store's padded "was".</p>
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="hero-kicker">Black Friday 2026 &middot; checked 28 November 2026</p>
+          <h1>Every discount, checked against the real price.</h1>
+          <p class="hero-dek">63 deals from 6 stores. Each one read at the store or in a deals source that names the store — and judged against its usual price, not the store's padded "was".</p>
+        </div>
+        ${feature}
+      </div>
       <dl class="stats">
         <div class="stat"><dt>Deals checked</dt><dd>${t.deals}</dd></div>
         <div class="stat"><dt>Stores</dt><dd>${t.stores}</dd></div>
@@ -113,7 +136,7 @@ export function heroStats() {
         <div class="stat"><dt>Total savings</dt><dd>${MONEY.format(t.totalSaving)}</dd></div>
         <div class="stat"><dt>Average discount</dt><dd>${t.avgDiscount}%</dd></div>
       </dl>
-      <p class="stats-scope">Totals count one of each of the 50 deals, using the lowest price where a deal is sold at several stores. ${t.listings} store listings in all.</p>
+      <p class="stats-scope">Totals count one of each of the 63 deals, using the lowest price where a deal is sold at several stores. ${t.listings} store listings in all.</p>
     </div>
   </section>`;
 }
@@ -254,8 +277,8 @@ export function methodView() {
       <h2>What the verdicts mean</h2>
       <dl class="verdict-list">
         <dt>${verdictPill('NEW_LOW')} New low</dt><dd>A source states this is the lowest price ever tracked for the product. Three deals qualify.</dd>
-        <dt>${verdictPill('STRONG')} Strong</dt><dd>40% or more off, verified at the store. Thirty-three deals qualify.</dd>
-        <dt>${verdictPill('ROUTINE')} Routine</dt><dd>20–39% off — a real discount, but an ordinary Black Friday one. Eleven deals.</dd>
+        <dt>${verdictPill('STRONG')} Strong</dt><dd>40% or more off, verified at the store. Forty-three deals qualify.</dd>
+        <dt>${verdictPill('ROUTINE')} Routine</dt><dd>20–39% off — a real discount, but an ordinary Black Friday one. Fourteen deals.</dd>
         <dt>${verdictPill('SMALL')} Small discount</dt><dd>Under 20% off — a real deal, just a small one. Three deals.</dd>
       </dl>
       <p>No deal in this list was found to be inflated — a price higher than its usual price. If one had been, it would be listed as inflated, not hidden.</p>

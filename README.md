@@ -2,15 +2,15 @@
 
 [![make.fun bounty](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01) [![rank](https://make.fun/badge/yawmn/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01) [![reward](https://make.fun/badge/yawmn/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
 
-50 real Black Friday deals from 6 stores, each price-checked 28 Nov 2026 and judged against its usual price — new low, strong, routine, or small discount. Built for the make.fun bounty [black-friday-deal-finder-01](https://make.fun/bounty/black-friday-deal-finder-01) ($250 · 20 places paid).
+63 real Black Friday deals from 6 stores, each price-checked 28 Nov 2026 and judged against its usual price — new low, strong, routine, or small discount. Built for the make.fun bounty [black-friday-deal-finder-01](https://make.fun/bounty/black-friday-deal-finder-01) ($250 · 20 places paid).
 
 ## What it is
 
 A shopper on Black Friday weekend deciding in seconds whether a discount is real. Every deal shows the sale price, the usual price, the saving, a verdict with its reason, when the price was checked, and a link to the product at the store. No affiliate links, no guessed prices.
 
-- **50 deals, 6 stores** (Amazon, Best Buy, Walmart, Target, Google Store, Nordstrom Rack), 53 store listings in all.
-- **3 new lows** (AirPods Pro 3 $149, Bose QuietComfort $199, LEGO F1 Collector's Pack $161.99), 33 strong, 11 routine, 3 small discounts.
-- **$9,205.93 total savings** if you bought one of each; **45% average discount**.
+- **63 deals, 6 stores** (Amazon, Best Buy, Walmart, Target, Google Store, Nordstrom Rack), 66 store listings in all.
+- **3 new lows** (AirPods Pro 3 $149, Bose QuietComfort $199, LEGO F1 Collector's Pack $161.99), 43 strong, 14 routine, 3 small discounts.
+- **$11,484.52 total savings** if you bought one of each; **45% average discount**.
 - Search, category / store / minimum-discount / verdict filters, and five sorts (best first, biggest discount, lowest price, biggest saving, A–Z).
 - **Best today** — the new lows and strong prices, ranked, with a "why it wins" line on each card.
 - **Compare** — the two deals sold at several stores side by side, the average discount by category (hand-drawn SVG chart), and a store-balance table.

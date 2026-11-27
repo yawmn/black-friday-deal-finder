@@ -24,7 +24,38 @@
 // comparison/reference value, not a tracked street price (TCL $1,999.99,
 // Dyson V9 $599.99 reg, Acer Aspire 16 AI $799.99 Amazon reference,
 // Echo Dot Max $119.99 Amazon list against a $99.99 launch price) —
-// the Method page says so.
+// the Method page says so. On 28 Nov the top 12 deals by saving got
+// exact product-page links (9 search URLs replaced; TCL, Dyson V9 and
+// Shark LA490 already had them) and the Lenovo IdeaPad Slim 3x was
+// corrected to $499.99 / $849.99 from Best Buy's page — saving $350.00
+// and 41% unchanged. Later on 28 Nov the remaining search URLs were
+// resolved where verifiable (23 links: 15 Amazon, 1 Best Buy, 4 Walmart,
+// 3 Target). 3 Walmart search URLs were kept: #24 DualSense (candidate
+// page showed $74, not the $54 deal price), #42 Xbox Forza (only a
+// variant-picker parent page exists, not a Forza-only page), #45 Barbie
+// (slug artifact in the search result, unverified). Still on 28 Nov, 13
+// more deals were added (#51–63); 12 of them link to an exact product
+// page — the Target search for #63 Beats Solo 4 is kept (USA Today's
+// liveblog confirms $79.99 at Target but exposes no outlink to the
+// Target product page). 60 of 63 deals now link to an exact product page
+// (62 of 66 listings); the 4 remaining search links are the 3 Walmart
+// listings above plus #63.
+//
+// The three new Nordstrom Rack deals' usual prices are the store's
+// comparable values (#60 $160.00, #61 $108.00, #62 $65.00), as with the
+// existing Nordstrom Rack deals. Two price flags from the #51–63 build:
+// #60 UGG Tasman — the Nordstrom Rack Black Friday page lists $79.97
+// (50% off, comparable $160.00), but the product page's JSON-LD showed
+// $63.97 at 21:42 UTC (possibly a variant price); $79.97 stands on the
+// Black Friday listing. #58 LEGO Grogu — the cached Walmart page
+// (4-day-old crawl) showed $69.99, but BrickSales (27 Nov 15:21 UTC)
+// and ScreenRant (26 Nov) show Walmart $64.99; $64.99 stands. Flagged
+// re-checks at build: #54 eufy C28 — Koupon's body says $499.99 with a
+// code, but Bobvila, SammyGuru and Koupon's own table say $379.99 with
+// no code; $379.99 stands. #56 Dreame D20 — Bobvila 20 Nov, $199.99
+// stands (Koupon's body says $239.99, its table says $199.99). #59 LEGO
+// Bluey — mamacheaps' "was $29.49" stands (LEGO MSRP is $29.99; $29.49
+// is Walmart's own was-price).
 //
 // No price here is a guess: every one was read at the store or in a
 // deals source that names the store, on 20-28 Nov 2026. The three
@@ -79,33 +110,33 @@ export const deals = [
   {
     id: 'insignia-55-qf',
     title: 'Insignia 55" Class QF Series QLED Fire TV',
-    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Insignia+55+QF+Series+QLED+Fire+TV' }],
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/insignia-55-class-qf-series-qled-4k-uhd-smart-fire-tv/J2FPJK97F5/sku/6616640' }],
     category: 'TVs',
     price: 169.99,
     was: 399.99,
     verdict: 'STRONG',
     verdict_reason: '58% off — Best Buy main-event price, confirmed in two roundups.',
     checked: '2026-11-28',
-    source: '9to5Toys Best Buy main event, 26\u201327 Nov 2026',
-    source_checked: '2026-11-27',
+    source: 'Best Buy product page; 9to5Toys main event, 27 Nov 2026',
+    source_checked: '2026-11-28',
   },
   {
     id: 'hp-omnibook-5',
     title: 'HP OmniBook 5 14" 2K OLED Touchscreen Laptop',
-    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=HP+OmniBook+5+14+OLED+touchscreen+laptop' }],
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/hp-omnibook-5-14-2k-oled-touchscreen-laptop-intel-core-5-series-3-2026-8gb-memory-256gb-ssd-starlit-blue/6690110' }],
     category: 'Laptops',
     price: 449.99,
     was: 799.99,
     verdict: 'STRONG',
     verdict_reason: '44% off, $350 saved on a 2K OLED laptop.',
     checked: '2026-11-28',
-    source: 'TradingView / Benzinga, 27 Nov 2026',
-    source_checked: '2026-11-27',
+    source: 'Best Buy product page; TradingView / Benzinga, 27 Nov 2026',
+    source_checked: '2026-11-28',
   },
   {
     id: 'macbook-air-m5',
     title: 'Apple MacBook Air 13-inch (M5, 16GB RAM, 512GB SSD)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Apple+MacBook+Air+13-inch+M5+16GB+512GB' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0GR1JTFP8' }],
     category: 'Laptops',
     price: 999.0,
     was: 1299.0,
@@ -113,12 +144,12 @@ export const deals = [
     verdict_reason: '23% off — decent, not a blowout; the price moved down during 27 Nov (an earlier report showed $1,049).',
     checked: '2026-11-28',
     source: '9to5Toys Black Friday Hub + Thurrott, 27 Nov 2026',
-    source_checked: '2026-11-27',
+    source_checked: '2026-11-28',
   },
   {
     id: 'macbook-neo',
     title: 'Apple MacBook Neo (256GB storage)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Apple+MacBook+Neo+256GB' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B00DubRkn' }],
     category: 'Laptops',
     price: 599.0,
     was: 699.0,
@@ -144,20 +175,20 @@ export const deals = [
   {
     id: 'sony-wh1000xm5',
     title: 'Sony WH-1000XM5 Wireless Noise Cancelling Headphones',
-    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Sony+WH-1000XM5+headphones' }],
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG/sku/6505727' }],
     category: 'Headphones',
     price: 169.99,
     was: 398.0,
     verdict: 'STRONG',
     verdict_reason: '57% off the flagship noise-cancelling headphones.',
     checked: '2026-11-28',
-    source: 'TradingView / Benzinga + 9to5Toys, 27 Nov 2026',
-    source_checked: '2026-11-27',
+    source: 'Best Buy product page; TradingView / Benzinga + 9to5Toys, 27 Nov 2026',
+    source_checked: '2026-11-28',
   },
   {
     id: 'beats-studio-pro',
     title: 'Beats Studio Pro Wireless Headphones',
-    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/search?q=Beats+Studio+Pro+headphones' }],
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/Beats-Studio-Pro-Wireless-Headphones-White-Black/20630967817' }],
     category: 'Headphones',
     price: 99.0,
     was: 299.0,
@@ -170,7 +201,7 @@ export const deals = [
   {
     id: 'bose-quietcomfort-2',
     title: 'Bose QuietComfort Headphones (2nd Gen)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Bose+QuietComfort+Headphones+2nd+Gen' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0GXW9C8QC' }],
     category: 'Headphones',
     price: 199.0,
     was: 359.0,
@@ -209,7 +240,7 @@ export const deals = [
   {
     id: 'fire-tv-stick-4k',
     title: 'Amazon Fire TV Stick 4K (2026)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Amazon+Fire+TV+Stick+4K+2026' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0gjIuxkY' }],
     category: 'Smart home',
     price: 19.99,
     was: 59.99,
@@ -236,7 +267,7 @@ export const deals = [
   {
     id: 'ninja-air-fryer-xl',
     title: 'Ninja Air Fryer XL',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Ninja+Air+Fryer+XL' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B08QKTXT1N' }],
     category: 'Kitchen',
     price: 89.99,
     was: 179.99,
@@ -249,7 +280,7 @@ export const deals = [
   {
     id: 'kitchenaid-55-bowl-lift',
     title: 'KitchenAid 5.5-Quart Bowl-Lift Stand Mixer',
-    stores: [{ store: 'Target', url: 'https://www.target.com/s?searchTerm=KitchenAid+5.5-Quart+Bowl-Lift+Stand+Mixer' }],
+    stores: [{ store: 'Target', url: 'https://www.target.com/p/-/A-88857295' }],
     category: 'Kitchen',
     price: 299.99,
     was: 499.99,
@@ -275,7 +306,7 @@ export const deals = [
   {
     id: 'instant-pot-6qt',
     title: 'Instant Pot 6-Quart Bundle',
-    stores: [{ store: 'Target', url: 'https://www.target.com/s?searchTerm=Instant+Pot+6-Quart' }],
+    stores: [{ store: 'Target', url: 'https://www.target.com/p/instant-pot-6qt-9-in-1-pressure-cooker-bundle/-/A-90571185' }],
     category: 'Kitchen',
     price: 59.99,
     was: 139.99,
@@ -314,7 +345,7 @@ export const deals = [
   {
     id: 'roborock-qrevo-2-pro',
     title: 'Roborock Qrevo 2 Pro Robot Vacuum & Mop',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Roborock+Qrevo+2+Pro' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0GXF7ZQPY' }],
     category: 'Home / vacuum',
     price: 449.99,
     was: 799.99,
@@ -322,15 +353,15 @@ export const deals = [
     verdict_reason: '44% off a robot vacuum-and-mop.',
     checked: '2026-11-28',
     source: '9to5Toys Black Friday Hub, 27 Nov 2026',
-    source_checked: '2026-11-27',
+    source_checked: '2026-11-28',
   },
   {
     id: 'switch-2-mario-kart-bundle',
     title: 'Nintendo Switch 2 + Mario Kart World Bundle',
     stores: [
-      { store: 'Amazon', url: 'https://www.amazon.com/s?k=Nintendo+Switch+2+Mario+Kart+World+Bundle' },
-      { store: 'Target', url: 'https://www.target.com/s?searchTerm=Nintendo+Switch+2+Mario+Kart+World+Bundle' },
-      { store: 'Walmart', url: 'https://www.walmart.com/search?q=Nintendo+Switch+2+Mario+Kart+World+Bundle' },
+      { store: 'Amazon', url: 'https://www.amazon.com/dp/B0HGHB3V16' },
+      { store: 'Target', url: 'https://www.target.com/p/nintendo-switch-2-mario-kart-world-bundle/-/A-1013129025' },
+      { store: 'Walmart', url: 'https://www.walmart.com/ip/Nintendo-Switch-2-Mario-Kart-World-Bundle/20865751029' },
     ],
     category: 'Gaming',
     price: 499.99,
@@ -345,7 +376,7 @@ export const deals = [
     id: 'dualsense-ps5',
     title: 'Sony DualSense Wireless Controller (PS5, white)',
     stores: [
-      { store: 'Amazon', url: 'https://www.amazon.com/s?k=Sony+DualSense+Wireless+Controller+PS5+white' },
+      { store: 'Amazon', url: 'https://www.amazon.com/dp/B0FY6X2XXY' },
       { store: 'Walmart', url: 'https://www.walmart.com/search?q=Sony+DualSense+Wireless+Controller+PS5' },
     ],
     category: 'Gaming',
@@ -360,7 +391,7 @@ export const deals = [
   {
     id: 'ffvii-remake-intergrade',
     title: 'Final Fantasy VII Remake Intergrade (PS5)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Final+Fantasy+VII+Remake+Intergrade+PS5' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B08XNRM6QN' }],
     category: 'Gaming',
     price: 14.99,
     was: 39.99,
@@ -386,7 +417,7 @@ export const deals = [
   {
     id: 'lego-f1-collectors-pack',
     title: 'LEGO Speed Champions Ultimate Formula 1 Collector\u2019s Pack (66802)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=LEGO+Speed+Champions+Ultimate+Formula+1+66802' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0DJDDY334' }],
     category: 'Toys',
     price: 161.99,
     was: 269.99,
@@ -412,7 +443,7 @@ export const deals = [
   {
     id: 'lg-65-c6-oled',
     title: 'LG 65" Class C6 OLED evo AI 4K Smart TV (OLED65C6PUA, 2026)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=LG+65+C6+OLED+TV' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0GRK5D3RW' }],
     category: 'TVs',
     price: 1399.99,
     was: 2699.99,
@@ -425,7 +456,7 @@ export const deals = [
   {
     id: 'samsung-65-u8000h',
     title: 'Samsung 65" U8000H Crystal UHD 4K TV',
-    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+65+U8000H+Crystal+UHD+TV' }],
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/samsung-65-class-u8000h-series-crystal-uhd-4k-smart-tizen-tv-2026/JJGRF3QTGR/sku/6670835' }],
     category: 'TVs',
     price: 299.99,
     was: 379.99,
@@ -438,7 +469,7 @@ export const deals = [
   {
     id: 'acer-aspire-16-ai',
     title: 'Acer Aspire 16 AI (Core Ultra 5 226V, 16GB, 512GB, 120Hz)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Acer+Aspire+16+AI+laptop' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0GZ8KCPJL' }],
     category: 'Laptops',
     price: 599.99,
     was: 799.99,
@@ -451,20 +482,20 @@ export const deals = [
   {
     id: 'lenovo-ideapad-slim-3x',
     title: 'Lenovo IdeaPad Slim 3x (Snapdragon X, 16GB, 256GB, 15.3")',
-    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/site/searchpage.jsp?st=Lenovo+IdeaPad+Slim+3x' }],
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/lenovo-ideapad-slim-3x-copilot-pc-15-3-2k-touchscreen-laptop-snapdragon-x-2025-16gb-memory-256gb-ssd-luna-grey/JJGSH82JL5' }],
     category: 'Laptops',
-    price: 500.0,
-    was: 850.0,
+    price: 499.99,
+    was: 849.99,
     verdict: 'STRONG',
     verdict_reason: '41% off the Snapdragon X laptop — $350 saved.',
     checked: '2026-11-28',
-    source: 'Best Buy Black Friday listing',
+    source: 'Best Buy product page',
     source_checked: '2026-11-28',
   },
   {
     id: 'sony-wh1000xm6',
     title: 'Sony WH-1000XM6',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Sony+WH-1000XM6+headphones' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0H9B4W7MW' }],
     category: 'Headphones',
     price: 348.0,
     was: 459.99,
@@ -477,7 +508,7 @@ export const deals = [
   {
     id: 'bose-quietcomfort-1',
     title: 'Bose QuietComfort Headphones (1st gen)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Bose+QuietComfort+Headphones+1st+gen' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0D4Z9C562' }],
     category: 'Headphones',
     price: 169.0,
     was: 359.0,
@@ -490,7 +521,7 @@ export const deals = [
   {
     id: 'echo-dot-max',
     title: 'Amazon Echo Dot Max (newest)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Amazon+Echo+Dot+Max' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0gsoVG0V' }],
     category: 'Smart home',
     price: 49.99,
     was: 119.99,
@@ -529,7 +560,7 @@ export const deals = [
   {
     id: 'kitchenaid-artisan-5qt',
     title: 'KitchenAid Artisan 5-Quart Tilt-Head Stand Mixer',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=KitchenAid+Artisan+5-Quart+tilt-head+stand+mixer' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B00007G309' }],
     category: 'Kitchen',
     price: 349.95,
     was: 499.99,
@@ -542,7 +573,7 @@ export const deals = [
   {
     id: 'dyson-v12-detect-slim',
     title: 'Dyson V12 Detect Slim Cordless Vacuum',
-    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/search?q=Dyson+V12+Detect+Slim+cordless+vacuum' }],
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/Dyson-V12-Detect-Slim-Cordless-Vacuum-Yellow-Nickel-New-Newest-Gen/20092957067' }],
     category: 'Home / vacuum',
     price: 399.99,
     was: 729.99,
@@ -555,7 +586,7 @@ export const deals = [
   {
     id: 'shark-powerdetect-rv2820ze',
     title: 'Shark PowerDetect 2-in-1 Robot Vacuum & Mop (RV2820ZE)',
-    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/search?q=Shark+PowerDetect+2-in-1+robot+vacuum+mop+RV2820ZE' }],
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/Shark-PowerDetect-2-in-1-Robot-Vacuum-Mop-NeverTouch-Pro-Base-60-Day-Auto-Mop-Wash-Dry-RV2820ZE/17286861230' }],
     category: 'Home / vacuum',
     price: 499.99,
     was: 999.99,
@@ -563,12 +594,12 @@ export const deals = [
     verdict_reason: 'Half price — $500 off the NeverTouch Pro robot vacuum and mop.',
     checked: '2026-11-28',
     source: 'Koupon + Best Buy product page, 27 Nov 2026',
-    source_checked: '2026-11-27',
+    source_checked: '2026-11-28',
   },
   {
     id: 'donkey-kong-bananza',
     title: 'Donkey Kong Bananza (Switch 2)',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Donkey+Kong+Bananza+Switch+2' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0F66KLYVH' }],
     category: 'Gaming',
     price: 49.99,
     was: 69.99,
@@ -594,7 +625,7 @@ export const deals = [
   {
     id: 'logitech-g29-g920',
     title: 'Logitech G29 / G920 Racing Wheel',
-    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/s?k=Logitech+G29+racing+wheel' }],
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B00Z0UWWYC' }],
     category: 'Gaming',
     price: 189.89,
     was: 300.0,
@@ -607,7 +638,7 @@ export const deals = [
   {
     id: 'lego-jango-fett-starship',
     title: 'LEGO Star Wars Jango Fett’s Starship (Attack of the Clones)',
-    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/search?q=LEGO+Star+Wars+Jango+Fett+Starship' }],
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/LEGO-Star-Wars-Attack-Clones-Jango-Fett-s-Starship-Building-Toy-Pretend-Play-Set-Boys-Girls-Ages-9-Collectible-Model-Kit-Kids-Room-Decor-Gift-Birthda/15179510072' }],
     category: 'Toys',
     price: 35.0,
     was: 69.99,
@@ -633,7 +664,7 @@ export const deals = [
   {
     id: 'hot-wheels-neon-smashers',
     title: 'Hot Wheels Monster Trucks Neon Smashers Multipack',
-    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/search?q=Hot+Wheels+Monster+Trucks+Neon+Smashers+Multipack' }],
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/Hot-Wheels-Monster-Trucks-Neon-Smashers-Multipack-with-4-Toy-Trucks-5-Die-Cast-Cars/18589160164' }],
     category: 'Toys',
     price: 15.0,
     was: 29.99,
@@ -695,6 +726,175 @@ export const deals = [
     source: 'Nordstrom Rack Black Friday listing',
     source_checked: '2026-11-28',
   },
+  {
+    id: 'acer-aspire-lite-15',
+    title: 'Acer Aspire Lite 15 (Intel N150)',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0HJG54TV2' }],
+    category: 'Laptops',
+    price: 474.98,
+    was: 799.99,
+    verdict: 'STRONG',
+    verdict_reason: '41% off, $325.01 saved on the Intel N150 laptop.',
+    checked: '2026-11-28',
+    source: 'PCWorld, updated 27 Nov 2026',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'acer-aspire-14-ai',
+    title: 'Acer Aspire 14 AI (Core Ultra 5 226V, 16GB, 512GB)',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0HKW487FF' }],
+    category: 'Laptops',
+    price: 649.99,
+    was: 849.99,
+    verdict: 'ROUTINE',
+    verdict_reason: '24% off — $200 saved on the 14-inch AI laptop.',
+    checked: '2026-11-28',
+    source: 'PCWorld, updated 27 Nov 2026; TechResearchOnline',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'lenovo-loq-15',
+    title: 'Lenovo LOQ 15.6" (Ryzen 7 170, RTX 5050)',
+    stores: [{ store: 'Best Buy', url: 'https://www.bestbuy.com/product/lenovo-loq-15-6-2k-gaming-laptop-amd-ryzen-7-170-2025-16gb-memory-nvidia-geforce-rtx-5050-512gb-storage-eclipse-black/JJGH3K2C7T' }],
+    category: 'Laptops',
+    price: 1049.99,
+    was: 1499.99,
+    verdict: 'ROUTINE',
+    verdict_reason: '30% off — $450 saved on the RTX 5050 gaming laptop.',
+    checked: '2026-11-28',
+    source: 'PCWorld, updated 27 Nov 2026; TechResearchOnline',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'eufy-c28-robot-vacuum',
+    title: 'eufy C28 Robot Vacuum and Mop (15,000 Pa)',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0FWK41WF2' }],
+    category: 'Home / vacuum',
+    price: 379.99,
+    was: 799.99,
+    verdict: 'STRONG',
+    verdict_reason: '53% off the robot vacuum and mop — $420 saved.',
+    checked: '2026-11-28',
+    source: 'Bobvila, 20 Nov 2026; SammyGuru; Koupon deal table',
+    source_checked: '2026-11-24',
+  },
+  {
+    id: 'roborock-q10-s5-plus',
+    title: 'Roborock Q10 S5+ Robot Vacuum and Mop',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0DWXBCQVP' }],
+    category: 'Home / vacuum',
+    price: 229.99,
+    was: 549.99,
+    verdict: 'STRONG',
+    verdict_reason: '58% off the robot vacuum and mop — $320 saved.',
+    checked: '2026-11-28',
+    source: 'Universal.net, ~26 Nov 2026; gagadget, re-checked 27 Nov 2026',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'dreame-d20-air-plus',
+    title: 'Dreame D20 Air Plus Robot Vacuum and Mop',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0G5XVMVJN' }],
+    category: 'Home / vacuum',
+    price: 199.99,
+    was: 349.99,
+    verdict: 'STRONG',
+    verdict_reason: '43% off the robot vacuum and mop — $150 saved.',
+    checked: '2026-11-28',
+    source: 'Bobvila, 20 Nov 2026; SammyGuru (checked 19 Nov 2026)',
+    source_checked: '2026-11-20',
+  },
+  {
+    id: 'lego-battle-droid-stap',
+    title: 'LEGO Battle Droid with STAP (75428)',
+    stores: [{ store: 'Amazon', url: 'https://www.amazon.com/dp/B0DRW6VY43' }],
+    category: 'Toys',
+    price: 83.99,
+    was: 139.99,
+    verdict: 'STRONG',
+    verdict_reason: '40% off the Battle Droid with STAP set.',
+    checked: '2026-11-28',
+    source: 'ScreenRant, published 26 Nov 2026',
+    source_checked: '2026-11-26',
+  },
+  {
+    id: 'lego-grogu-hover-pram',
+    title: 'LEGO Grogu with Hover Pram (75403)',
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/LEGO-Star-Wars-75403/6791824264' }],
+    category: 'Toys',
+    price: 64.99,
+    was: 99.99,
+    verdict: 'ROUTINE',
+    verdict_reason: '35% off Grogu with Hover Pram.',
+    checked: '2026-11-28',
+    source: 'ScreenRant, published 26 Nov 2026',
+    source_checked: '2026-11-26',
+  },
+  {
+    id: 'lego-bluey-beach-car-trip',
+    title: 'LEGO Bluey\u2019s Beach & Family Car Trip (11202)',
+    stores: [{ store: 'Walmart', url: 'https://www.walmart.com/ip/LEGO-Bluey-Bluey-s-Beach-Family-Car-Trip-Toddler-Learning-Toy-Kids-4-Includes-Bluey-Bingo-Mum-Minifigures-Birthday-Gift-Boys-Girls-Ages-4-11202/13998857261' }],
+    category: 'Toys',
+    price: 15.0,
+    was: 29.49,
+    verdict: 'STRONG',
+    verdict_reason: '49% off — $15 for the Bluey beach and car trip set.',
+    checked: '2026-11-28',
+    source: 'mamacheaps, updated ~25 Nov 2026',
+    source_checked: '2026-11-25',
+  },
+  {
+    id: 'ugg-tasman-waterproof-hybrid',
+    title: 'UGG Tasman Waterproof Hybrid Slip-On',
+    stores: [{ store: 'Nordstrom Rack', url: 'https://www.nordstromrack.com/s/ugg-tasman-waterproof-hybrid-slip-on-men/8483403' }],
+    category: 'Fashion',
+    price: 79.97,
+    was: 160.0,
+    verdict: 'STRONG',
+    verdict_reason: '50% off the waterproof Tasman slip-on.',
+    checked: '2026-11-28',
+    source: 'Nordstrom Rack Black Friday page',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'by-design-paris-ponte-jacket',
+    title: 'BY DESIGN Paris Ponte Jacket',
+    stores: [{ store: 'Nordstrom Rack', url: 'https://www.nordstromrack.com/s/by-design-paris-ponte-jacket/8197994' }],
+    category: 'Fashion',
+    price: 31.97,
+    was: 108.0,
+    verdict: 'STRONG',
+    verdict_reason: '70% off the Paris ponte jacket.',
+    checked: '2026-11-28',
+    source: 'Nordstrom Rack Black Friday page',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'north-face-evolution-simple-dome-hoodie',
+    title: 'The North Face Evolution Simple Dome Hoodie',
+    stores: [{ store: 'Nordstrom Rack', url: 'https://www.nordstromrack.com/s/the-north-face-evolution-simple-dome-hoodie/9203394' }],
+    category: 'Fashion',
+    price: 32.97,
+    was: 65.0,
+    verdict: 'STRONG',
+    verdict_reason: '49% off the Evolution Simple Dome hoodie.',
+    checked: '2026-11-28',
+    source: 'Nordstrom Rack Black Friday page',
+    source_checked: '2026-11-27',
+  },
+  {
+    id: 'beats-solo-4',
+    title: 'Beats Solo 4',
+    stores: [{ store: 'Target', url: 'https://www.target.com/s?searchTerm=Beats+Solo+4+headphones' }],
+    category: 'Headphones',
+    price: 79.99,
+    was: 199.99,
+    verdict: 'STRONG',
+    verdict_reason: '60% off — $120 saved on the Beats Solo 4.',
+    checked: '2026-11-28',
+    source: 'TradingView / Benzinga, 27 Nov 2026; USA Today, 27 Nov 2026',
+    source_checked: '2026-11-27',
+  },
 ];
 
 // Verdict labels and order. Rank drives the "Best first" sort.
@@ -709,7 +909,7 @@ export const CATEGORIES = [...new Set(deals.map((d) => d.category))].sort();
 export const STORES = [...new Set(deals.flatMap((d) => d.stores.map((s) => s.store)))].sort();
 
 // Derived figures, computed here so every page shows the same numbers.
-// Scope: one of each of the 50 deals, using the lowest price where a
+// Scope: one of each of the 63 deals, using the lowest price where a
 // deal is sold at several stores.
 export function percentOff(d) {
   return Math.round((1 - d.price / d.was) * 100);
