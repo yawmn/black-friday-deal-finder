@@ -295,6 +295,7 @@ export function dealView(d) {
   const checkLine = d.source_checked && d.source_checked !== '2026-11-28'
     ? `${CHECKED_LABEL} &middot; source checked ${formatDate(d.source_checked)}`
     : CHECKED_LABEL;
+  const detailCheckLine = checkLine.replace(/^Checked /, '');
   const storeLinks = d.stores.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.store)} — ${MONEY.format(d.price)}</a></li>`).join('');
   const related = deals.filter((x) => x.category === d.category && x.id !== d.id).slice(0, 3);
   const relatedHtml = related.length
@@ -311,9 +312,9 @@ export function dealView(d) {
       <p class="detail-verdict-change">This verdict holds at ${MONEY.format(d.price)} against a usual price of ${MONEY.format(d.was)}. If the sale price rises, or a lower price appears elsewhere, the verdict changes — re-check at the store before buying.</p>
       <dl class="detail-facts">
         <div><dt>Store${d.stores.length > 1 ? 's' : ''}</dt><dd>${esc(d.stores.map((s) => s.store).join(', '))}</dd></div>
-        <div><dt>Checked</dt><dd>${checkLine}</dd></div>
+        <div><dt>Checked</dt><dd>${detailCheckLine}</dd></div>
         <div><dt>Source</dt><dd>${esc(d.source)}</dd></div>
-        ${d.ends ? `<div><dt>Sale ends</dt><dd>${esc(d.ends)}</dd></div>` : ''}
+        ${d.ends ? `<div><dt>Sale ends</dt><dd>${esc(d.ends.replace(/^Ends /, ''))}</dd></div>` : ''}
       </dl>
       <h2>Buy it</h2>
       <ul class="store-links">${storeLinks}</ul>
