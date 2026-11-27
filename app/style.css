@@ -56,8 +56,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
 /* Hero */
-.hero { background: var(--masthead); color: #faf6ef; padding: 28px 0 32px; margin: 0 -16px; }
-@media (min-width: 1024px) { .hero { margin: 0 -24px; } }
+.hero { background: var(--masthead); color: #faf6ef; padding: 28px 0 32px; }
 .hero .wrap { max-width: 1200px; }
 .hero-kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: #e8b4b8; margin-bottom: 10px; }
 .hero h1 { font-size: 2.4rem; max-width: 18em; }

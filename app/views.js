@@ -157,8 +157,11 @@ export function filterBar() {
 }
 
 export function dealsView() {
-  return `<main class="wrap" id="main-content" tabindex="-1">
-    ${heroStats()}
+  // The hero is a sibling of <main>, not a child of .wrap: its black
+  // background must span the full viewport width (like the masthead),
+  // while the inner content keeps the 1200px wrap alignment.
+  return `${heroStats()}
+  <main class="wrap" id="main-content" tabindex="-1">
     <h2 class="section-title">All deals</h2>
     ${filterBar()}
     <p class="result-count" id="resultCount" aria-live="polite"></p>
