@@ -1,6 +1,8 @@
 # Black Friday Price Desk
 
-[![make.fun bounty](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01) [![rank](https://make.fun/badge/yawmn/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01) [![reward](https://make.fun/badge/yawmn/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01)
+[![make.fun · black-friday-deal-finder-01](https://make.fun/badge/black-friday-deal-finder-01.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![rank](https://make.fun/badge/black-friday-deal-finder-01/yawmn/black-friday-deal-finder/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
+[![reward](https://make.fun/badge/black-friday-deal-finder-01/yawmn/black-friday-deal-finder/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
 63 real Black Friday deals from 6 stores, each price-checked 28 Nov 2026 and judged against its usual price — new low, strong, routine, or small discount. Built for the make.fun bounty [black-friday-deal-finder-01](https://make.fun/bounty/black-friday-deal-finder-01) ($250 · 20 places paid).
 
